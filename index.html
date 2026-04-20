@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attività in Situazione</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #0f0e17;
+  --off: #f5f3ef;
+  --warm: #fffdf9;
+  --accent: #d4622a;
+  --accent2: #4a6fa5;
+  --muted: #7a7570;
+  --border: rgba(15,14,23,0.1);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Outfit', sans-serif; background: var(--warm); color: var(--ink); font-size: 17px; line-height: 1.75; }
+p, li { text-align: justify; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 52px;
+}
+.nav-brand { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: rgba(255,255,255,.5); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,.5); text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: #fff; }
+
+/* HERO */
+.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 90vh; background: var(--ink); overflow: hidden; }
+.hero-left { display: flex; flex-direction: column; justify-content: flex-end; padding: 80px 64px; }
+.eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+.hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem,5.5vw,5rem); font-weight: 600; line-height: 1.05; color: #fff; margin-bottom: 32px; }
+.hero-title em { font-style: italic; color: var(--accent); }
+.hero-desc { color: rgba(255,255,255,.6); font-size: 15px; line-height: 1.8; max-width: 440px; margin-bottom: 40px; font-weight: 300; }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.htag { border: 1px solid rgba(255,255,255,.18); border-radius: 2px; padding: 5px 14px; font-size: 12px; color: rgba(255,255,255,.55); }
+.hero-right { background: #1a1826; display: flex; flex-direction: column; justify-content: center; padding: 80px 64px; border-left: 1px solid rgba(255,255,255,.07); }
+.paradox-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+.paradox-stat { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.paradox-stat:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.pnum { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 600; color: var(--accent); line-height: 1; }
+.ptxt { font-size: 14px; color: rgba(255,255,255,.5); margin-top: 6px; font-weight: 300; line-height: 1.5; }
+
+/* LAYOUT */
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 48px; }
+.section { padding: 96px 0; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: none; }
+.section-header { display: flex; align-items: baseline; gap: 20px; margin-bottom: 56px; }
+.section-num { font-family: 'Cormorant Garamond', serif; font-size: 4rem; color: rgba(15,14,23,.07); font-weight: 600; line-height: 1; flex-shrink: 0; }
+.section-title-block { border-left: 3px solid var(--accent); padding-left: 20px; }
+.section-eyebrow { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem,3vw,2.6rem); font-weight: 600; line-height: 1.15; }
+
+/* DARK */
+.dark-section { background: var(--warm); padding: 96px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.dark-section .section-num { color: rgba(15,14,23,.07); }
+.dark-section .section-title { color: var(--ink); }
+.dark-section .section-title-block { border-left-color: var(--accent); }
+.dark-section p { color: #2e2c38; }
+.dark-section li { color: #2e2c38; }
+
+/* TEXT */
+p { color: #2e2c38; margin-bottom: 18px; font-weight: 300; }
+p:last-child { margin-bottom: 0; }
+strong { font-weight: 500; color: var(--ink); }
+ul { list-style: none; padding: 0; margin-bottom: 18px; }
+ul li { position: relative; padding-left: 22px; margin-bottom: 12px; color: #2e2c38; font-weight: 300; }
+ul li::before { content: ''; position: absolute; left: 0; top: 12px; width: 8px; height: 2px; background: var(--accent); }
+
+/* ACCENT BOX */
+.accent-box { background: var(--accent); color: #fff; padding: 40px 48px; margin: 56px 0; }
+.accent-box p { color: rgba(255,255,255,.9); margin-bottom: 12px; }
+.accent-box .question { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.35rem; color: #fff; margin-top: 20px; margin-bottom: 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.25); }
+
+/* PULL QUOTE */
+.pull-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.15rem,2vw,1.6rem); font-style: italic; line-height: 1.5; color: var(--ink); border-left: 4px solid var(--accent); padding: 18px 28px; margin: 28px 0; background: var(--off); }
+.pull-quote cite { display: block; margin-top: 10px; font-size: 12px; font-style: normal; font-family: 'Outfit', sans-serif; color: var(--muted); letter-spacing: .5px; }
+
+/* ── CONTENT BLOCK: image + comment side by side ── */
+.content-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
+}
+.content-block:last-child { border-bottom: none; }
+.content-block.reverse { direction: rtl; }
+.content-block.reverse > * { direction: ltr; }
+.content-block .img-frame { border: 1px solid var(--border); }
+.content-block .img-frame img { width: 100%; display: block; }
+
+/* light version of content block (sezione contesto) */
+.content-block-light {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
+}
+.content-block-light:last-child { border-bottom: none; }
+.content-block-light.reverse { direction: rtl; }
+.content-block-light.reverse > * { direction: ltr; }
+.content-block-light .img-frame { border: 1px solid var(--border); }
+.content-block-light .img-frame img { width: 100%; display: block; }
+.content-block-light .img-frame figcaption { font-size: 12px; color: var(--muted); padding: 8px 12px; background: var(--off); }
+
+.block-comment { display: flex; flex-direction: column; justify-content: center; }
+.block-comment .block-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.block-comment h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; line-height: 1.25; margin-bottom: 16px; color: var(--ink); }
+.block-comment p { color: #2e2c38; font-weight: 300; margin-bottom: 14px; }
+.block-comment-light { display: flex; flex-direction: column; justify-content: center; }
+.block-comment-light .block-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.block-comment-light h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; line-height: 1.25; margin-bottom: 16px; color: var(--ink); }
+.block-comment-light p { color: #2e2c38; font-weight: 300; margin-bottom: 14px; }
+
+/* ACTIVITY GRID 2×4 */
+.act-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto;
+  gap: 12px;
+  margin: 48px 0;
+}
+.act-grid .act-item {
+  overflow: hidden;
+  background: #111;
+  border: 1px solid var(--border);
+}
+.act-grid .act-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  background: #fff;
+  transition: transform .3s ease;
+}
+.act-grid .act-item:hover img { transform: scale(1.03); }
+
+/* TAGS */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tag { background: var(--off); border: 1px solid var(--border); border-radius: 2px; padding: 5px 14px; font-size: 12px; letter-spacing: .5px; color: var(--ink); }
+
+/* BEFORE/AFTER TABLE */
+.ba-table { width: 100%; border-collapse: collapse; margin: 32px 0; }
+.ba-table th { padding: 12px 20px; text-align: left; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+.ba-table th:first-child { background: #3d1f14; color: rgba(255,255,255,.85); }
+.ba-table th:last-child { background: #1a2f1e; color: rgba(255,255,255,.85); }
+.ba-table td { padding: 13px 20px; font-size: 15px; font-weight: 300; border-bottom: 1px solid var(--border); vertical-align: top; }
+.ba-table td:first-child { color: var(--muted); }
+.ba-table td:last-child { color: #2e6b35; font-weight: 400; }
+.ba-table tr:last-child td { border-bottom: none; }
+.ba-table tr:nth-child(odd) td { background: var(--off); }
+.ba-table tr:nth-child(even) td { background: #fff; }
+
+/* CONCLUSION */
+.conclusion-box { background: var(--off); border-left: 8px solid var(--accent); padding: 56px 64px; margin-top: 48px; }
+.conclusion-box h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; margin-bottom: 20px; }
+
+footer { background: var(--ink); color: rgba(255,255,255,.3); text-align: center; padding: 40px; font-size: 12px; letter-spacing: 1px; }
+footer span { color: var(--accent); }
+
+@media(max-width:768px){
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  nav .nav-links { display: none; }
+  .content-block, .content-block-light { grid-template-columns: 1fr; }
+  .act-grid { grid-template-columns: repeat(2,1fr); }
+  .act-grid .act-item img { height: 150px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">Portfolio del Docente · Anno di prova</span>
+  <ul class="nav-links">
+    <li><a href="#contesto">Contesto</a></li>
+    <li><a href="#attivita">Attività</a></li>
+    <li><a href="#risultati">Risultati</a></li>
+    <li><a href="#riflessione">Riflessione</a></li>
+    <li><a href="#conclusioni">Conclusioni</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Classe 1C · A.S. 2025/26</div>
+    <h1 class="hero-title">Attività<br>in <em>situazione</em></h1>
+    <p class="hero-desc">
+      Il mio progetto per questo anno di prova ha previsto la realizzazione di attività per le classi prime che sono state pensate per favorire, a seconda dei casi, il peer tutoring e l'apprendimento cooperativo, oppure lo sviluppo di abilità e competenze individuali.
+    </p>
+    <div class="hero-tags">
+      <span class="htag">Gamification</span>
+      <span class="htag">Peer tutoring</span>
+      <span class="htag">Manipolazione</span>
+      <span class="htag">Compresenza M. Lorenzini</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="paradox-label">Il problema, in numeri</div>
+    <div class="paradox-stat">
+      <div class="pnum">53,7%</div>
+      <div class="ptxt">media nazionale degli studenti che raggiunge il livello base in matematica in II superiore <em>(INVALSI 2025)</em></div>
+    </div>
+    <div class="paradox-stat">
+      <div class="pnum">51,7%</div>
+      <div class="ptxt">la stessa media in V superiore: quasi uno studente su due termina il ciclo senza competenze matematiche di base</div>
+    </div>
+    <div class="paradox-stat">
+      <div class="pnum">37</div>
+      <div class="ptxt">ricercatori italiani vincitori degli Advanced Grant CER — secondi in Europa. Il paradosso: eccellenza nella ricerca, fragilità diffusa.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 CONTESTO -->
+<section class="section" id="contesto">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Perché questo progetto</div>
+        <h2 class="section-title">Il paradosso italiano</h2>
+      </div>
+    </div>
+
+    <p>Nonostante i bassi investimenti nel settore dell'istruzione, l'Italia riesce a produrre laureati, e quindi ricercatori, di altissima qualità nelle discipline STEM.</p>
+
+    <!-- INVALSI seconda -->
+    <div class="content-block-light" style="margin-top:16px;">
+      <figure class="img-frame">
+        <img src="invalsi_seconda.png" alt="INVALSI II superiore">
+      </figure>
+      <div class="block-comment-light">
+        <div class="block-label">INVALSI 2025 — II superiore</div>
+        <h3>Ma tra i "non addetti ai lavori" la situazione è preoccupante</h3>
+        <p>L'alfabetizzazione media in matematica è estremamente carente in Italia: le prove Ocse-Pisa, gli INVALSI, i dati della Fondazione Agnelli presentano un quadro preoccupante in cui, in media, il 46% degli studenti ha competenze inadeguate in matematica in seconda superiore.</p>
+      </div>
+    </div>
+
+    <!-- INVALSI quinta -->
+    <div class="content-block-light reverse">
+      <figure class="img-frame">
+        <img src="invalsi_5.png" alt="INVALSI V superiore">
+      </figure>
+      <div class="block-comment-light">
+        <div class="block-label">INVALSI 2025 — V superiore</div>
+        <h3>E si arriva al 48% in quinta</h3>
+        <p>Questo, ovviamente, va ad aumentare il rischio di dispersione implicita degli studenti. Viviamo in un mondo governato da numeri, dati e grafici, ma continuiamo a formare cittadini — e decisori — che faticano a interpretarli. La matematica resta troppo spesso un linguaggio per pochi, invece di essere uno strumento di comprensione collettiva.</p>
+      </div>
+    </div>
+
+    <!-- Paradosso ricerca -->
+    <div class="content-block-light">
+      <figure class="img-frame">
+        <img src="paradosso_ricerca_istruzione.png" alt="Il paradosso italiano: basso investimento pubblico, alta qualità della ricerca">
+      </figure>
+      <div class="block-comment-light">
+        <div class="block-label">Fonte: Openpolis · CER 2025</div>
+        <h3>Il paradosso italiano</h3>
+        <p>L'obiettivo della scuola deve essere quello di formare cittadini capaci di usare la matematica per leggere e comprendere la realtà e i dati ci indicano con chiarezza che, per raggiungere questo obiettivo, è necessario investire sugli studenti più fragili, così da aumentare il numero di persone in possesso di competenze almeno essenziali.</p>
+      </div>
+    </div>
+
+    <div class="accent-box">
+      <p>Molti studenti fragili in matematica sviluppano la convinzione errata di "non essere portati" per la disciplina e, di fronte alle prime difficoltà, tendono ad abbandonare il compito. Per contrastare questo fenomeno è necessario intervenire con attività strutturate in piccoli gruppi, finalizzate al consolidamento degli argomenti essenziali e al progressivo rafforzamento del senso di autoefficacia degli studenti.</p>
+      <p>Parallelamente, è importante lavorare sulla motivazione intrinseca degli studenti, rendendo evidente il significato di ciò che si studia. La proposta di problemi legati alla realtà consente di mettere in luce il rapporto tra matematica e vita quotidiana, mentre l'integrazione di elementi di gamification nella lezione — in cui gli esercizi sono inseriti in dinamiche di gioco a premi — favorisce il coinvolgimento, la perseveranza e il senso di autoefficacia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ATTIVITA -->
+<section class="section" id="attivita">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Il lavoro in classe</div>
+        <h2 class="section-title">Cosa abbiamo fatto — e perché così</h2>
+      </div>
+    </div>
+
+    <p>Il mio progetto per questo anno di prova ha previsto la realizzazione di attività per le classi prime che sono state pensate per favorire, a seconda dei casi, il peer tutoring e l'apprendimento cooperativo, oppure lo sviluppo di abilità e competenze individuali. Alcune proposte hanno integrato elementi di gamification per rendere l'esperienza più coinvolgente e motivante; altre sono partite da situazioni-problema, stimolando il pensiero critico e le capacità di problem solving; altre ancora hanno previsto la risoluzione guidata di esercizi-tipo, finalizzata al consolidamento dei traguardi di competenza della classe.</p>
+    <p>Queste attività sono state sperimentate nella classe 1C, in compresenza con il docente Maurizio Lorenzini, con l'obiettivo di valutarne l'efficacia ed, eventualmente, la loro integrazione nelle attività a classi aperte del prossimo anno scolastico.</p>
+
+    <!-- Griglia 2×4 -->
+    <div class="act-grid">
+      <div class="act-item"><img src="attività_1.png" alt="Efficienza energetica"></div>
+      <div class="act-item"><img src="attività_2.png" alt="Torneo Memory con monomi"></div>
+      <div class="act-item"><img src="attività_3.png" alt="Quizziz frazioni"></div>
+      <div class="act-item"><img src="attività_4.png" alt="Debugging prodotti notevoli"></div>
+      <div class="act-item"><img src="attività_5.png" alt="Dimostrazione geometrica"></div>
+      <div class="act-item"><img src="attività_6.png" alt="Escape Room"></div>
+      <div class="act-item"><img src="attività_7.png" alt="Correzione errori polinomi"></div>
+      <div class="act-item"><img src="attività_8.png" alt="Quizziz geometria"></div>
+    </div>
+
+    <div class="tags">
+  </div>
+</section>
+
+<!-- LINK ATTIVITÀ -->
+<div style="background: var(--off); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 40px 0;">
+  <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+    <p style="margin:0; font-size:1rem; color: var(--ink); text-align:left;">L'elenco completo delle attività svolte si trova qui:</p>
+    <a href="https://docs.google.com/spreadsheets/d/1--PjYATmoIRzikrAFT9TKK7CLIyT7mmkB6gFCquf1cA/edit?gid=1927496564#gid=1927496564"
+       target="_blank"
+       style="display:inline-block; background: var(--accent); color:#fff; text-decoration:none; padding: 12px 28px; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; font-family:'Outfit',sans-serif; font-weight:500; border-radius:2px; white-space:nowrap;">
+      Dettaglio attività →
+    </a>
+  </div>
+</div>
+
+<!-- 03 RISULTATI -->
+<section class="dark-section" id="risultati">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Dati dal questionario finale</div>
+        <h2 class="section-title" style="color:#fff;">Risultati</h2>
+      </div>
+    </div>
+
+    <p>In seguito alla conclusione del percorso ho chiesto agli studenti di svolgere un questionario per avere un feedback sul gradimento delle attività, ma soprattutto per cercare di valutare l'impatto delle metodologie da un punto di vista del senso di autoefficacia, del senso di inclusione e delle emozioni legate alla materia.</p>
+
+    <!-- Gradimento -->
+    <div class="content-block" style="margin-top:16px;">
+      <figure class="img-frame">
+        <img src="distribuzione_valutazioni_per_attività_svolta.png" alt="Distribuzione valutazioni per attività" style="width:100%; display:block;">
+      </figure>
+      <div class="block-comment">
+        <div class="block-label">Metodologie e gradimento</div>
+        <h3>Le attività più apprezzate</h3>
+        <p>Come era prevedibile, le lezioni basate sulla gamification (come il Memory e l'Escape Room) e quelle manipolative (origami e aree) hanno riscosso un maggiore successo anche solo per il fisiologico "effetto novità" derivante da un approccio fuori dagli schemi.</p>
+        <p>I feedback hanno però confermato che i ragazzi hanno colto un'effettiva valenza didattica oltre a quella ludica.</p>
+        <div class="pull-quote">
+          "Mi è rimasta più impressa la lezione con il torneo di memory perché ho compreso un concetto nuovo, che mi sembrava difficile."
+          <cite>— Studente, classe 1C</cite>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metterci le mani -->
+    <div class="content-block reverse">
+      <figure class="img-frame">
+        <img src="metterci_le_mani.png" alt="Metterci le mani: 60% ha aiutato a visualizzare i concetti" style="width:100%; display:block;">
+      </figure>
+      <div class="block-comment">
+        <div class="block-label">La manipolazione</div>
+        <h3>"Metterci le mani"</h3>
+        <p>Da un punto di vista pedagogico, l'importanza del "mettere le mani" (manipolazione di carta, tessere dei memory, modelli di origami, spago, utilizzo di software di geometria dinamica) risiede nella <strong>teoria della mediazione semiotica</strong>: la manipolazione di oggetti fa emergere significati che forniscono la base per la costruzione, opportunamente guidata, di conoscenze matematiche.</p>
+        <p>Si può tuttavia osservare che un 15% della classe non ha apprezzato appieno queste metodologie, percependole a tratti come distraenti rispetto alla lezione classica a causa di un'apparente mancanza di rigore e struttura. Questo conferma che le attività di stampo laboratoriale e innovativo devono essere sempre bilanciate con necessari momenti di sintesi formale, così da offrire una didattica davvero inclusiva che rispetti le esigenze e la forma mentis di ogni studente.</p>
+      </div>
+    </div>
+
+    <!-- Quanto sei d'accordo -->
+    <div class="content-block">
+      <figure class="img-frame">
+        <img src="quanto_si_d_accordo_vedere_le_regole.png" alt="Quanto sei d'accordo con queste affermazioni" style="width:100%; display:block;">
+      </figure>
+      <div class="block-comment">
+        <div class="block-label">Sviluppo di competenze disciplinari e trasversali</div>
+        <h3>Gli studenti riconoscono l'efficacia</h3>
+        <p>Come anticipato, i ragazzi sono stati in grado di percepire, all'interno della cornice ludica/laboratoriale, un'effettiva valenza didattica. Come si può infatti notare dai risultati del sondaggio: più della metà conferma che l'utilizzo di artefatti ha permesso di ricordare meglio le formule; la quasi totalità osserva che il meccanismo del memory ha permesso di automatizzare alcuni passaggi algebrici riguardanti i monomi, migliorando la sicurezza nel calcolo letterale.</p>
+      </div>
+    </div>
+
+    <!-- Competenze metacognitive -->
+    <div class="content-block reverse">
+      <figure class="img-frame">
+        <img src="durate_le_attività_ho_capito_meglio_i_miei_errori.png" alt="Radar: competenze metacognitive durante le attività" style="width:100%; display:block;">
+      </figure>
+      <div class="block-comment">
+        <div class="block-label">Competenze trasversali e metacognitive</div>
+        <h3>Oltre i traguardi disciplinari</h3>
+        <p>Oltre ai traguardi disciplinari, il percorso didattico ha favorito lo sviluppo di competenze trasversali e metacognitive. Nello specifico, si è osservato un potenziamento: dell'autovalutazione e dell'autocorrezione, portando gli studenti a riflettere sul proprio processo logico e a trasformare l'errore in un'opportunità di apprendimento; dell'attitudine al problem solving e al collegamento interdisciplinare; delle competenze sociali e relazionali, attraverso la cooperazione tra pari (peer collaboration) orientata al raggiungimento di un obiettivo comune.</p>
+      </div>
+    </div>
+
+    <!-- Autovalutazione fine anno -->
+    <div style="padding: 48px 0; border-bottom: 1px solid var(--border);">
+      <div class="block-label" style="font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin-bottom:12px;">Autovalutazione fine anno</div>
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; margin-bottom:20px;">Un bilancio positivo</h3>
+      <figure class="img-frame" style="margin-bottom:20px;">
+        <img src="rispetto_all_inizio_come_valuti.png" alt="Tre torte: autovalutazione competenze rispetto all'inizio dell'anno" style="width:100%; display:block;">
+      </figure>
+      <p>Rispetto all'inizio dell'anno, gli studenti percepiscono un miglioramento nella propria capacità di visualizzare ciò che stanno calcolando, di collegare discipline diverse e di risolvere problemi. Il percorso ha agito positivamente anche sul loro senso di autoefficacia.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- 04 METARIFLESSIONE -->
+<section class="section" id="riflessione">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Dimensione emotiva</div>
+        <h2 class="section-title">Metariflessione e percezione della disciplina</h2>
+      </div>
+    </div>
+
+    <p>Una parte del questionario aveva l'obiettivo di promuovere nei ragazzi una riflessione profonda sia sul loro modo di vivere il lavoro d'aula, sia sul loro rapporto con la matematica.</p>
+    <p>La ricerca in didattica della matematica mette in evidenza che una parte degli studenti associa alle ore di matematica un vissuto di ansia e presenta un generale rifiuto verso la disciplina, poiché non ne percepisce alcun valore formativo. Secondo ricercatori come R. Zan e R. Skemp questa avversione deriva da un approccio alla matematica puramente procedurale, anziché relazionale, ovvero dal fatto di viverla come una serie di "regole senza un perché".</p>
+    <p>Per cercare di rimediare o prevenire questa visione distorta della matematica, i ricercatori propongono di:</p>
+    <ul>
+      <li>ragionare sul perché della matematica. Questo approccio è stato applicato nella lezione di geometria piana, dove abbiamo riflettuto criticamente sul perché alcune parole siano più adatte di altre per descrivere gli enti geometrici e quindi sul senso della "definizione" in matematica; e nell'attività sui prodotti notevoli, in cui la dimostrazione geometrica, basata sul calcolo delle aree, ha fornito una giustificazione visiva e logica a formule algebriche che altrimenti sarebbero apparse come assiomi imposti dall'alto.</li>
+      <li>Contestualizzare l'apprendimento proponendo situazioni-problema attraverso cui la matematica possa essere percepita come un vero e proprio strumento per leggere e migliorare la realtà circostante. Un esempio di questa strategia è stata l'attività incentrata sull'efficienza energetica, il cui obiettivo disciplinare era farli lavorare con le percentuali.</li>
+      <li>Aiutarli a ripensare il ruolo dell'errore: non come elemento da demonizzare ma come risorsa per l'apprendimento. Per stimolare questo passaggio, nelle attività sui polinomi e sui prodotti notevoli ho chiesto agli alunni di analizzare e correggere espressioni svolte da ipotetici compagni, le quali contenevano errori mirati. Lo sforzo di analisi e interpretazione di un risultato favorisce l'autovalutazione e permette agli studenti di sviluppare dei "campanellini d'allarme" in corrispondenza delle criticità algebriche più frequenti.</li>
+    </ul>
+
+    <!-- Bolle: come mi sono sentito -->
+    <div class="content-block-light" style="margin-top:16px;">
+      <figure class="img-frame">
+        <img src="durente_le_lezioni_mi_sono_sentito_più_concentrato.png" alt="Bolle: come ti sei sentito durante queste lezioni">
+      </figure>
+      <div class="block-comment-light">
+        <div class="block-label">Clima percepito</div>
+        <h3>Come si sono sentiti durante le attività</h3>
+        <p>L'utilizzo di queste strategie ha permesso di attivare gli studenti che quindi si sono generalmente sentiti più motivati, concentrati e autonomi rispetto ad una lezione classica. Alcuni studenti si sono però sentiti confusi e in difficoltà quindi c'è spazio per il miglioramento.</p>
+      </div>
+    </div>
+
+    <!-- Barre: clima durante attività -->
+    <div class="content-block-light reverse">
+      <figure class="img-frame">
+        <img src="durante_le_attività_mi_sono_sentito_più_coinvolto.png" alt="Barre: durante le attività mi sono sentita tranquilla, coinvolta, con meno ansia">
+      </figure>
+      <div class="block-comment-light">
+        <div class="block-label">Ansia e autoefficacia</div>
+        <h3>Durante le attività</h3>
+        <p>In generale, durante le attività proposte, gli studenti hanno sperimentato un clima di maggiore curiosità e rilassamento. La sensibile diminuzione dell'ansia da prestazione e del timore del giudizio ha favorito un incremento del coinvolgimento: i ragazzi hanno partecipato attivamente, sentendosi liberi di mettersi in gioco senza la paura di commettere errori. Questo ambiente di apprendimento "protetto" ha agito positivamente anche sul loro senso di autoefficacia; come si evince dai dati, la maggioranza della classe si è percepita pienamente all'altezza di affrontare e portare a termine i compiti assegnati.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:8px; font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-style:italic; color:var(--accent2);">Le parole della matematica — prima e dopo</p>
+    <p>Una delle domande più rivelatrici del questionario: <em>"Quali parole avresti associato alla matematica prima del percorso? E quali ora?"</em></p>
+
+    <table class="ba-table">
+      <thead>
+        <tr><th>Prima del percorso</th><th>Dopo il percorso</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Brutta, Noioso, Nauseante</td><td>Ascoltabile, Nervosismo, Divertimento</td></tr>
+        <tr><td>Complicata, Ragionevole, Noiosa</td><td>Media, un po' noiosa e sempre ragionevole</td></tr>
+        <tr><td>Interessante, Complicata, Utile</td><td>Utile, Divertente, Ragionamento</td></tr>
+        <tr><td>Ragionare, Calcolare, Impegno</td><td>Ragionare, Divertirsi, Vita</td></tr>
+        <tr><td>Calcolare, numeri e problemi</td><td>Uguale a prima, magari un po' più interessante</td></tr>
+        <tr><td>Ordine, Linguaggio, Verità</td><td>Creatività, Connessione, Esplorazione</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 05 CONCLUSIONI -->
+<section class="section" id="conclusioni">
+  <div class="wrap">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Bilancio finale</div>
+        <h2 class="section-title">Conclusioni</h2>
+      </div>
+    </div>
+
+    <div class="conclusion-box">
+      <p>Nonostante l'esito largamente positivo, il sondaggio evidenzia aree su cui intervenire nella progettazione didattica futura come ad esempio la gestione del tempo: alcune attività avrebbero avuto bisogno di tempi di esecuzione più ampi (come quella sul confronto degli algoritmi dei prodotti notevoli) o diversamente distribuiti (la lezione sulla geometria sarebbe riuscita meglio in uno slot di due ore unite).</p>
+      <p style="margin-top:16px;">In conclusione, l'esito di questo progetto dimostra che la diversificazione metodologica e l'impiego della gamification non si traducono in una banalizzazione o in un "abbassamento" degli standard disciplinari. Al contrario, rappresentano strategie inclusive capaci di intercettare i molteplici stili cognitivi presenti nel gruppo classe. Tale approccio si è rivelato determinante per riattivare la motivazione e la partecipazione, specialmente negli alunni più fragili o con un basso senso di autoefficacia. Sostenerli nel loro processo di apprendimento significa garantire a tutti il raggiungimento del successo formativo e dei traguardi essenziali della disciplina; competenze che trascendono l'ambito scolastico per diventare strumenti indispensabili di cittadinanza attiva, necessari per decodificare e interpretare criticamente la complessità della realtà contemporanea.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Portfolio del Docente · Anno di prova &nbsp;·&nbsp; <span>Classe 1C</span> &nbsp;·&nbsp; Provincia autonoma di Trento
+</footer>
+</body>
+</html>
